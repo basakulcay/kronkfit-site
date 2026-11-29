@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KronkFit scan counts</title>
+<style>:root{--bg:#FAFAFA;--card:#fff;--ink:#16181E;--muted:#5b6070;--violet:#7C3AED;--lime:#84CC16;--line:#e6e6ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D10;--card:#16181E;--ink:#F3F4F6;--muted:#9AA0AE;--line:#262932}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px 64px}
+h1{font-size:2.2rem;line-height:1.15;margin:0 0 8px}h2{font-size:1.2rem;margin:32px 0 8px}
+a{color:var(--violet)}.muted{color:var(--muted)}.pill{display:inline-block;background:var(--lime);color:#16181E;font-weight:600;border-radius:999px;padding:4px 12px;font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:16px 0}
+footer{margin-top:48px;font-size:.9rem}ul{padding-left:20px}
+</style>
+<style>
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { font-size:.85rem; color:var(--muted); font-weight:600; }
+  td.n, th.n { text-align:right; }
+  tfoot td { font-weight:700; border-bottom:none; }
+  .big { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+  .big div { flex:1 1 140px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:12px 16px; }
+  .big b { display:block; font-size:1.8rem; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body><main>
+<p class="pill">Posters &amp; stickers</p>
+<h1>Scan counts</h1>
+<p class="muted" id="status">Loading…</p>
+<div class="big"><div><b id="tScans">–</b>scans</div><div><b id="tPhones">–</b>different phones</div></div>
+<div class="card" style="overflow-x:auto">
+<table>
+  <thead><tr><th>Source</th><th>Gym</th><th class="n">Scans</th><th class="n">Phones</th><th>Last scan</th></tr></thead>
+  <tbody id="rows"></tbody>
+  <tfoot></tfoot>
+</table>
+</div>
+<p class="muted" style="font-size:.9rem">“Phones” counts each phone once per code (a phone that scans the sticker twice counts as one). Installs per source show up in App Store Connect once the app is live.</p>
+</main>
+<script>
+  var URL_ = 'https://pjgxtcyrnwaqnufvtniu.supabase.co', KEY = 'sb_publishable_ZgZ1qT89BtxYs8sXjt_C2w_c6GqMLBa';
+  fetch(URL_ + '/rest/v1/rpc/qr_scan_totals', { method:'POST', headers:{ apikey:KEY, 'Content-Type':'application/json' }, body:'{}' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rows) {
+      var tb = document.getElementById('rows'), s = 0, p = 0;
+      rows.forEach(function (r) {
+        s += +r.scans; p += +r.unique_phones;
+        var tr = document.createElement('tr');
+        [r.src, r.gym || '—', r.scans, r.unique_phones, new Date(r.last_scan).toLocaleString()].forEach(function (v, i) {
+          var td = document.createElement('td'); td.textContent = v; if (i === 2 || i === 3) td.className = 'n'; tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      });
+      document.getElementById('tScans').textContent = s;
+      document.getElementById('tPhones').textContent = p;
+      document.getElementById('status').textContent = rows.length ? 'Updated ' + new Date().toLocaleTimeString() + '. Refresh for the latest.' : 'No scans yet.';
+    })
+    .catch(function (e) { document.getElementById('status').textContent = 'Could not load counts (' + e.message + ').'; });
+</script>
+</body></html>
