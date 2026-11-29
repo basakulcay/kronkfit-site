@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join me on KronkFit</title>
+<meta name="description" content="A friend invited you to their KronkFit Crew.">
+<style>
+:root { --bg:#FAFAFA; --card:#FFFFFF; --ink:#1E1C27; --muted:#6E6A7C; --violet:#7C3AED; --lime:#84CC16; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0C0D10; --card:#16181E; --ink:#EDECF3; --muted:#A3A0B3; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px;
+background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { width:100%; max-width:420px; background:var(--card); border-radius:28px; padding:28px 24px; text-align:center;
+border:2px solid color-mix(in srgb, var(--violet) 25%, transparent); }
+h1 { font-size:26px; margin:8px 0 4px; }
+.handle { font:700 22px ui-monospace, "SF Mono", monospace; color:var(--violet); margin:4px 0 16px; word-break:break-all; }
+p { color:var(--muted); margin:8px 0; }
+a.btn { display:block; margin-top:16px; padding:14px 18px; border-radius:16px; background:var(--violet); color:#fff;
+font-weight:700; text-decoration:none; }
+ol { text-align:left; color:var(--muted); padding-left:20px; }
+.emoji { font-size:44px; }
+</style>
+</head>
+<body>
+<main>
+<div class="emoji">💪</div>
+<h1>Join my KronkFit Crew</h1>
+<p>Your friend's username:</p>
+<div class="handle" id="handle">@friend</div>
+<a class="btn" id="open" href="#">Open in KronkFit</a>
+<p style="margin-top:20px">Don't have the app yet?</p>
+<ol>
+<li>Get KronkFit on your iPhone.</li>
+<li>Sign in.</li>
+<li>Come back and tap <b>Open in KronkFit</b>, or go to Crew › Friends and add the username above.</li>
+</ol>
+</main>
+<script>
+var u = (new URLSearchParams(location.search).get('u') || '').toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 24);
+var link = 'expobase://add/' + encodeURIComponent(u);
+document.getElementById('handle').textContent = u ? '@' + u : 'No username in this link';
+var btn = document.getElementById('open');
+if (u) { btn.href = link; setTimeout(function () { location.href = link; }, 400); } else { btn.style.display = 'none'; }
+</script>
+</body>
+</html>
