@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KronkFit</title>
+<meta name="description" content="KronkFit: a workout log with a friendly AI spotter.">
+<style>
+  :root { --bg:#FAFAFA; --card:#FFFFFF; --ink:#17131F; --muted:#5B6070; --violet:#7C3AED; --lime:#84CC16; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0C0D10; --card:#16181E; --ink:#F3F4F6; --muted:#9AA0AE; } a.btn.ghost { color:#B197FC; border-color:#B197FC; } }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px;
+         background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Segoe UI", sans-serif; }
+  main { width:100%; max-width:420px; background:var(--card); border-radius:28px; padding:28px 24px 24px; text-align:center;
+         border:2px solid color-mix(in srgb, var(--violet) 25%, transparent); }
+  .hero { background:var(--violet); border-radius:20px; padding:18px 18px 8px; margin-bottom:18px; }
+  .hero img { width:72%; max-width:240px; display:block; margin:0 auto; }
+  h1 { font-size:26px; line-height:1.2; margin:6px 0 6px; }
+  p { color:var(--muted); margin:8px 0; }
+  .pill { display:inline-block; background:var(--lime); color:#17131F; font-weight:700; border-radius:999px; padding:3px 12px; font-size:14px; }
+  a.btn { display:block; margin-top:16px; padding:14px 18px; border-radius:16px; background:var(--violet); color:#fff; font-weight:700; text-decoration:none; }
+  a.btn.ghost { background:transparent; color:var(--violet); border:2px solid var(--violet); }
+  .fine { font-size:12.5px; margin-top:18px; }
+  .fine a { color:var(--muted); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><img src="../spot-crew.svg" alt="Spot the spotter with Rep and Skip on his shoulders"></div>
+  <span class="pill">Workout log + AI spotter</span>
+  <h1 id="title">You found Spot!</h1>
+  <p id="lead">KronkFit is coming soon to iPhone. It logs your lifts in seconds, and your spotter plans what comes next as you get stronger.</p>
+  <a class="btn" id="get" href="#" hidden>Get KronkFit</a>
+  <a class="btn" id="beta" href="#" hidden>Join the beta on TestFlight</a>
+  <a class="btn ghost" href="../">See what KronkFit does</a>
+  <p class="fine">Keep this code handy: once the app is out, it takes you straight to the App Store.<br>
+  We count scans of this code (which poster or sticker, which gym, when). Nothing about you or your phone is stored. <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+  // ---- Settings. Fill these in when the app ships; no need to reprint any QR code. ----
+  var CONFIG = {
+    SUPABASE_URL: 'https://pjgxtcyrnwaqnufvtniu.supabase.co',
+    SUPABASE_KEY: 'sb_publishable_ZgZ1qT89BtxYs8sXjt_C2w_c6GqMLBa', // public key, same one the app ships with
+    APP_STORE_URL: '',      // e.g. 'https://apps.apple.com/app/apple-store/id1234567890'
+    CAMPAIGN_PROVIDER: '',  // App Store Connect provider token (the "pt" number), for install counts per source
+    TESTFLIGHT_URL: ''      // public TestFlight link, e.g. 'https://testflight.apple.com/join/AbCdEf12'
+  };
+
+  var q = new URLSearchParams(location.search);
+  function clean(v, n) { return (v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, n); }
+  var src = clean(q.get('s'), 24) || 'direct';
+  var gym = clean(q.get('g'), 32) || null;
+  var campaign = (src + (gym ? '-' + gym : '')).slice(0, 40);
+
+  // "First time on this phone" flag lives only on the phone itself and is never sent anywhere except as true/false.
+  var first = true;
+  try { var k = 'kf_scan_' + campaign; first = !localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) {}
+
+  var logged = fetch(CONFIG.SUPABASE_URL + '/rest/v1/qr_scans', {
+    method: 'POST', keepalive: true,
+    headers: { 'apikey': CONFIG.SUPABASE_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+    body: JSON.stringify({ src: src, gym: gym, first_on_device: first })
+  }).catch(function () {});
+
+  var target = '';
+  if (CONFIG.APP_STORE_URL) {
+    target = CONFIG.APP_STORE_URL + (CONFIG.APP_STORE_URL.indexOf('?') < 0 ? '?' : '&') +
+      (CONFIG.CAMPAIGN_PROVIDER ? 'pt=' + encodeURIComponent(CONFIG.CAMPAIGN_PROVIDER) + '&' : '') +
+      'ct=' + encodeURIComponent(campaign) + '&mt=8';
+    var get = document.getElementById('get'); get.href = target; get.hidden = false;
+    document.getElementById('title').textContent = 'Taking you to KronkFit…';
+    document.getElementById('lead').textContent = 'Opening the App Store. If nothing happens, tap the button.';
+  } else if (CONFIG.TESTFLIGHT_URL) {
+    target = CONFIG.TESTFLIGHT_URL;
+    var beta = document.getElementById('beta'); beta.href = target; beta.hidden = false;
+  }
+  if (target) {
+    var go = function () { location.replace(target); };
+    Promise.race([logged, new Promise(function (r) { setTimeout(r, 900); })]).then(go);
+  }
+</script>
+</body>
+</html>
