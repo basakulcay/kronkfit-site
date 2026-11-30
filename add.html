@@ -38,7 +38,7 @@ ol { text-align:left; color:var(--muted); padding-left:20px; }
 </main>
 <script>
 var u = (new URLSearchParams(location.search).get('u') || '').toLowerCase().replace(/[^a-z0-9._]/g, '').slice(0, 24);
-var link = 'expobase://add/' + encodeURIComponent(u);
+var link = 'kronkyfit://add/' + encodeURIComponent(u);
 document.getElementById('handle').textContent = u ? '@' + u : 'No username in this link';
 var btn = document.getElementById('open');
 if (u) { btn.href = link; setTimeout(function () { location.href = link; }, 400); } else { btn.style.display = 'none'; }
