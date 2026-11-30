@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>KronkFit</title>
-<meta name="description" content="KronkFit: a workout log with a friendly AI spotter.">
+<title>KronkyFit</title>
+<meta name="description" content="KronkyFit: a workout log with a friendly AI coach.">
 <style>
   :root { --bg:#FAFAFA; --card:#FFFFFF; --ink:#17131F; --muted:#5B6070; --violet:#7C3AED; --lime:#84CC16; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0C0D10; --card:#16181E; --ink:#F3F4F6; --muted:#9AA0AE; } a.btn.ghost { color:#B197FC; border-color:#B197FC; } }
@@ -28,13 +28,13 @@
 </head>
 <body>
 <main>
-  <div class="hero"><img src="../spot-crew.svg" alt="Spot the spotter with Rep and Skip on his shoulders"></div>
-  <span class="pill">Workout log + AI spotter</span>
+  <div class="hero"><img src="../spot-crew.svg" alt="Kronky the coach with Angel and Devil Kronky on his shoulders"></div>
+  <span class="pill">Workout log + AI coach</span>
   <h1 id="title">You found Spot!</h1>
-  <p id="lead">KronkFit is coming soon to iPhone. It logs your lifts in seconds, and your spotter plans what comes next as you get stronger.</p>
-  <a class="btn" id="get" href="#" hidden>Get KronkFit</a>
+  <p id="lead">KronkyFit is coming soon to iPhone. It logs your lifts in seconds, and your coach plans what comes next as you get stronger.</p>
+  <a class="btn" id="get" href="#" hidden>Get KronkyFit</a>
   <a class="btn" id="beta" href="#" hidden>Join the beta on TestFlight</a>
-  <a class="btn ghost" href="../">See what KronkFit does</a>
+  <a class="btn ghost" href="../">See what KronkyFit does</a>
   <p class="fine">Keep this code handy: once the app is out, it takes you straight to the App Store.<br>
   We count scans of this code (which poster or sticker, which gym, when). Nothing about you or your phone is stored. <a href="../privacy.html">Privacy</a></p>
 </main>
@@ -70,7 +70,7 @@
       (CONFIG.CAMPAIGN_PROVIDER ? 'pt=' + encodeURIComponent(CONFIG.CAMPAIGN_PROVIDER) + '&' : '') +
       'ct=' + encodeURIComponent(campaign) + '&mt=8';
     var get = document.getElementById('get'); get.href = target; get.hidden = false;
-    document.getElementById('title').textContent = 'Taking you to KronkFit…';
+    document.getElementById('title').textContent = 'Taking you to KronkyFit…';
     document.getElementById('lead').textContent = 'Opening the App Store. If nothing happens, tap the button.';
   } else if (CONFIG.TESTFLIGHT_URL) {
     target = CONFIG.TESTFLIGHT_URL;
