@@ -70,7 +70,7 @@
 <script>
   // ---- Fill these in when the app is out (same as go/index.html). ----
   var CONFIG = {
-    APP_STORE_URL: '',   // e.g. 'https://apps.apple.com/app/id1234567890'
+    APP_STORE_URL: 'https://apps.apple.com/app/id6840140243',
     TESTFLIGHT_URL: ''   // public TestFlight link, e.g. 'https://testflight.apple.com/join/AbCdEf12'
   };
 
@@ -82,13 +82,29 @@
     // With KronkyFit installed, iPhones open the app straight from the invite link and never show
     // this page. Some in-app browsers (Instagram, WhatsApp's own viewer) don't, so this button opens it.
     open.href = 'kronkyfit://add/' + encodeURIComponent(u);
+    // No app on this phone: the app link does nothing, so after a moment go to the App Store.
+    // The username is kept on the clipboard-free invite link: once installed and signed in,
+    // coming back here (or typing the username) adds the friend.
+    open.addEventListener('click', function (e) {
+      if (!CONFIG.APP_STORE_URL) return;
+      e.preventDefault();
+      var left = false;
+      var gone = function () { left = true; };
+      document.addEventListener('visibilitychange', gone, { once: true });
+      window.addEventListener('pagehide', gone, { once: true });
+      location.href = open.href;
+      setTimeout(function () { if (!left && !document.hidden) location.href = CONFIG.APP_STORE_URL; }, 1600);
+    });
   } else {
     document.getElementById('handle').hidden = true;
     document.getElementById('title').textContent = 'Join the Crew on KronkyFit';
     document.getElementById('lead').textContent = 'This invite link is missing a username. Ask your friend to send it again from Crew › Friends.';
     open.hidden = true; copy.hidden = true;
   }
-  if (CONFIG.APP_STORE_URL) { var g = document.getElementById('get'); g.href = CONFIG.APP_STORE_URL; g.hidden = false; }
+  if (CONFIG.APP_STORE_URL) {
+    var g = document.getElementById('get'); g.href = CONFIG.APP_STORE_URL; g.hidden = false;
+    document.querySelector('ol li').innerHTML = 'Get KronkyFit from the App Store and sign in.';
+  }
   else if (CONFIG.TESTFLIGHT_URL) { var b = document.getElementById('beta'); b.href = CONFIG.TESTFLIGHT_URL; b.hidden = false; }
   else { document.getElementById('soon').hidden = false; }
 
