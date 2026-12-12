@@ -3,8 +3,8 @@
     "apps": [],
     "details": [
       {
-        "appID": "JB669YABBH.com.kronkfit.app",
-        "appIDs": ["JB669YABBH.com.kronkfit.app"],
+        "appID": "JB689YABBH.com.basak.kronkfit",
+        "appIDs": ["JB689YABBH.com.basak.kronkfit"],
         "paths": ["/add.html", "/add/*"],
         "components": [
           { "/": "/add.html", "comment": "Invite page" },
