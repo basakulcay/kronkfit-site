@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KronkyFit</title>
+<script>
+  // kronkyfit.com/add/<username> (the app's own invite link) shows the invite page when the app isn't installed.
+  var m = location.pathname.match(/^\/add\/([a-z0-9._]{3,24})\/?$/i);
+  if (m) location.replace('/add.html?u=' + encodeURIComponent(m[1].toLowerCase()));
+</script>
+<style>
+:root{--bg:#FAFAFA;--ink:#16181E;--muted:#5b6070;--violet:#7C3AED}
+@media (prefers-color-scheme:dark){:root{--bg:#0C0D10;--ink:#F3F4F6;--muted:#9AA0AE}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:48px 16px}a{color:var(--violet)}.muted{color:var(--muted)}
+</style></head>
+<body><main>
+<h1>Page not found</h1>
+<p class="muted">This page doesn't exist. <a href="/">Go to KronkyFit</a> or <a href="/support.html">get help</a>.</p>
+</main></body></html>
